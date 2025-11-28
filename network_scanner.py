@@ -10,6 +10,7 @@ from typing import Dict, List, Optional
 import ping3
 import speedtest
 import psutil
+from network_info import NetworkInfo
 
 
 class NetworkScanner:
@@ -23,6 +24,7 @@ class NetworkScanner:
         ]
         self.ping_count = 5
         self.ping_timeout = 3
+        self.network_info = NetworkInfo()
         
     def get_ping_metrics(self) -> Dict:
         """
@@ -141,12 +143,20 @@ class NetworkScanner:
         except Exception:
             return {}
     
-    def scan_network(self, include_speedtest: bool = False) -> Dict:
+    def get_network_info(self) -> Dict:
+        """
+        Get general network information including connection type, IP addresses, etc.
+        Returns: dict with network information
+        """
+        return self.network_info.get_all_info()
+    
+    def scan_network(self, include_speedtest: bool = False, include_network_info: bool = False) -> Dict:
         """
         Main function that collects all network metrics.
         
         Args:
             include_speedtest: Whether to run speedtest (can be slow, so optional)
+            include_network_info: Whether to include general network info (only fetch once)
         
         Returns: dict with all collected metrics
         """
@@ -181,6 +191,11 @@ class NetworkScanner:
         if include_speedtest:
             speed_metrics = self.get_speed_test()
             metrics["speed"] = speed_metrics
+        
+        # Get general network info (only when requested, as it's relatively static)
+        if include_network_info:
+            network_info = self.get_network_info()
+            metrics["network_info"] = network_info
         
         return metrics
 

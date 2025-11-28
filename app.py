@@ -11,6 +11,7 @@ import os
 from flask import Flask, jsonify, send_from_directory
 from flask_cors import CORS
 from network_scanner import NetworkScanner
+from network_info import NetworkInfo
 
 # Handle static files when running as PyInstaller executable
 if getattr(sys, 'frozen', False):
@@ -26,10 +27,13 @@ CORS(app)
 
 # Global variables
 scanner = NetworkScanner()
+network_info_collector = NetworkInfo()
 scanning_active = False
 metrics_history = []
 max_history_size = 100
 current_metrics = {}
+network_info = {}  # Store network info (fetched once)
+network_info_fetched = False
 speedtest_last_run = 0
 speedtest_interval = 300  # Run speedtest every 5 minutes
 
@@ -77,11 +81,12 @@ def index():
 @app.route('/api/metrics')
 def get_metrics():
     """Get current network metrics."""
-    global current_metrics, metrics_history
+    global current_metrics, metrics_history, network_info
     
     response = {
         "current": current_metrics,
-        "history": metrics_history[-20:] if metrics_history else []  # Last 20 data points
+        "history": metrics_history[-20:] if metrics_history else [],  # Last 20 data points
+        "network_info": network_info
     }
     
     return jsonify(response)
@@ -90,9 +95,18 @@ def get_metrics():
 @app.route('/api/start', methods=['POST'])
 def start_scanning():
     """Start continuous network scanning."""
-    global scanning_active
+    global scanning_active, network_info, network_info_fetched
     
     if not scanning_active:
+        # Fetch network info once when monitoring starts (static data, doesn't change)
+        if not network_info_fetched:
+            try:
+                network_info = network_info_collector.get_all_info()
+                network_info_fetched = True
+            except Exception as e:
+                print(f"Error fetching network info: {e}")
+                network_info = {}
+        
         scanning_active = True
         thread = threading.Thread(target=collect_metrics_continuously, daemon=True)
         thread.start()
@@ -104,8 +118,10 @@ def start_scanning():
 @app.route('/api/stop', methods=['POST'])
 def stop_scanning():
     """Stop continuous network scanning."""
-    global scanning_active
+    global scanning_active, network_info_fetched
     scanning_active = False
+    # Reset flag so network info can be fetched again if monitoring is restarted
+    network_info_fetched = False
     return jsonify({"status": "stopped"})
 
 
@@ -123,10 +139,8 @@ def open_browser():
 
 
 if __name__ == '__main__':
-    # Start scanning automatically
-    scanning_active = True
-    thread = threading.Thread(target=collect_metrics_continuously, daemon=True)
-    thread.start()
+    # Don't start scanning automatically - wait for user to click start
+    scanning_active = False
     
     # Open browser automatically
     browser_thread = threading.Thread(target=open_browser, daemon=True)

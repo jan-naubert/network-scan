@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,14 +8,21 @@
     <link rel="stylesheet" href="/static/style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
+
 <body>
     <div class="container">
         <header>
-            <h1>Network Connection Monitor</h1>
-            <div class="status-indicator">
-                <span id="status-dot" class="dot"></span>
-                <span id="status-text">Initializing...</span>
+            <div class="header-left">
+                <h1>Network Connection Monitor</h1>
+                <div class="status-indicator">
+                    <span id="status-dot" class="dot"></span>
+                    <span id="status-text">Initializing...</span>
+                </div>
             </div>
+            <button id="toggle-monitoring-btn" class="toggle-btn">
+                <span class="btn-icon">▶</span>
+                <span class="btn-text">Start</span>
+            </button>
         </header>
 
         <div class="metrics-grid">
@@ -67,13 +75,43 @@
             </div>
         </div>
 
-        <div class="controls">
-            <button id="start-btn" class="btn btn-primary">Start Monitoring</button>
-            <button id="stop-btn" class="btn btn-secondary">Stop Monitoring</button>
+        <!-- Network Information Section -->
+        <div class="network-info-card">
+            <h2>Network Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Connection Type:</span>
+                    <span class="info-value" id="connection-type">--</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Local IP Address:</span>
+                    <span class="info-value" id="local-ip">--</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Public IP Address:</span>
+                    <span class="info-value" id="public-ip">--</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Hostname:</span>
+                    <span class="info-value" id="hostname">--</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">MAC Address:</span>
+                    <span class="info-value" id="mac-address">--</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Default Gateway:</span>
+                    <span class="info-value" id="gateway">--</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">DNS Servers:</span>
+                    <span class="info-value" id="dns-servers">--</span>
+                </div>
+            </div>
         </div>
     </div>
 
     <script src="/static/script.js"></script>
 </body>
-</html>
 
+</html>

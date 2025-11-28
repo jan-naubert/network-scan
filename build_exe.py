@@ -27,6 +27,8 @@ args = [
     '--hidden-import=ping3',  # Ensure ping3 is included
     '--hidden-import=speedtest',  # Ensure speedtest is included
     '--hidden-import=psutil',  # Ensure psutil is included
+    '--hidden-import=network_scanner',  # Ensure network_scanner module is included
+    '--hidden-import=network_info',  # Ensure network_info module is included
     '--collect-all=ping3',  # Collect all ping3 dependencies
     '--collect-all=speedtest',  # Collect all speedtest dependencies
     '--clean',  # Clean PyInstaller cache
