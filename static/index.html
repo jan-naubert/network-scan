@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Scanner - Connection Monitor</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Network Connection Monitor</h1>
+            <div class="status-indicator">
+                <span id="status-dot" class="dot"></span>
+                <span id="status-text">Initializing...</span>
+            </div>
+        </header>
+
+        <div class="metrics-grid">
+            <!-- Latency Card -->
+            <div class="metric-card">
+                <h3>Latency</h3>
+                <div class="metric-value" id="latency-value">--</div>
+                <div class="metric-unit">ms</div>
+                <canvas id="latency-chart"></canvas>
+            </div>
+
+            <!-- Packet Loss Card -->
+            <div class="metric-card">
+                <h3>Packet Loss</h3>
+                <div class="metric-value" id="packet-loss-value">--</div>
+                <div class="metric-unit">%</div>
+                <canvas id="packet-loss-chart"></canvas>
+            </div>
+
+            <!-- Download Speed Card -->
+            <div class="metric-card">
+                <h3>Download Speed</h3>
+                <div class="metric-value" id="download-value">--</div>
+                <div class="metric-unit">Mbps</div>
+                <canvas id="download-chart"></canvas>
+            </div>
+
+            <!-- Upload Speed Card -->
+            <div class="metric-card">
+                <h3>Upload Speed</h3>
+                <div class="metric-value" id="upload-value">--</div>
+                <div class="metric-unit">Mbps</div>
+                <canvas id="upload-chart"></canvas>
+            </div>
+
+            <!-- Jitter Card -->
+            <div class="metric-card">
+                <h3>Jitter</h3>
+                <div class="metric-value" id="jitter-value">--</div>
+                <div class="metric-unit">ms</div>
+                <canvas id="jitter-chart"></canvas>
+            </div>
+
+            <!-- DNS Lookup Card -->
+            <div class="metric-card">
+                <h3>DNS Lookup Time</h3>
+                <div class="metric-value" id="dns-value">--</div>
+                <div class="metric-unit">ms</div>
+                <canvas id="dns-chart"></canvas>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="start-btn" class="btn btn-primary">Start Monitoring</button>
+            <button id="stop-btn" class="btn btn-secondary">Stop Monitoring</button>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
+
